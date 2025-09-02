@@ -1,0 +1,21 @@
+* { box-sizing: border-box; }
+body { margin:0; font-family: Arial, Helvetica, sans-serif; background:#f6f9fc; }
+.topnav { display:flex; justify-content:space-between; align-items:center; padding:12px 18px; background:#1f2937; color:#fff; }
+.topnav .brand { color:#fff; text-decoration:none; font-weight:700; }
+.topnav a { color:#e5e7eb; margin-left:14px; text-decoration:none; }
+.page { max-width: 980px; margin: 24px auto; padding: 0 16px; }
+.landing { text-align:center; padding:40px 0; }
+.landing-title { font-size:2.2rem; margin-bottom:8px; }
+.role-grid { display:flex; gap:16px; justify-content:center; flex-wrap:wrap; }
+.role-card { width:280px; background:white; border-radius:12px; padding:18px; box-shadow:0 10px 25px rgba(0,0,0,.06); }
+.form-container { max-width:420px; margin:40px auto; background:white; padding:22px; border-radius:12px; box-shadow:0 10px 30px rgba(0,0,0,.06); }
+.form-container h2 { text-align:center; margin-top:0; }
+.form-btn { width:100%; padding:10px; border:none; border-radius:8px; background:#2563eb; color:#fff; cursor:pointer; }
+.messages { list-style:none; padding:0; }
+.messages li { padding:8px; border-radius:8px; margin:10px 0; }
+.messages .error { background:#ffe2e2; color:#b00020; }
+.messages .success { background:#e3ffe2; color:#206a00; }
+.dash { padding:12px; }
+.card { background:white; padding:14px; border-radius:10px; margin:12px 0; box-shadow:0 8px 20px rgba(0,0,0,.04); }
+.table { width:100%; border-collapse:collapse; }
+.table th, .table td { padding:8px 10px; border-bottom:1px solid #eef2f7; text-align:left; }

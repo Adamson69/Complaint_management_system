@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% block title %}Assigned Complaints{% endblock %}
+
+{% block content %}
+<h3 class="mb-4 text-success">📌 Assigned Complaints</h3>
+{% if complaints %}
+<ul class="list-group">
+    {% for complaint in complaints %}
+    <li class="list-group-item d-flex justify-content-between align-items-center">
+        <div>
+            <strong>{{ complaint.title }}</strong> - {{ complaint.student.username }}
+            <br>Status: {{ complaint.status|title }}
+        </div>
+        <a href="{% url 'complaints:staff_resolve_complaint' complaint.id %}" class="btn btn-sm btn-warning">Resolve</a>
+    </li>
+    {% endfor %}
+</ul>
+{% else %}
+<p>No assigned complaints.</p>
+{% endif %}
+{% endblock %}

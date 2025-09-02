@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% block title %}My Complaints{% endblock %}
+
+{% block content %}
+<h3 class="mb-4 text-primary">📄 My Complaints</h3>
+{% if complaints %}
+<ul class="list-group">
+    {% for complaint in complaints %}
+    <li class="list-group-item d-flex justify-content-between align-items-center">
+        <div>
+            <strong>{{ complaint.title }}</strong> - <small>{{ complaint.category }}</small>
+            <br>
+            <small>Status: {{ complaint.status|title }}</small>
+        </div>
+        <a href="{% url 'complaints:complaint_detail' complaint.id %}" class="btn btn-sm btn-info">View</a>
+    </li>
+    {% endfor %}
+</ul>
+{% else %}
+<p>No complaints yet. File one above!</p>
+{% endif %}
+{% endblock %}

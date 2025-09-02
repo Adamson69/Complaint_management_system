@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container py-5">
+    <div class="card shadow-lg p-4">
+        <h3 class="text-danger mb-3">👨‍💼 Assign Complaint</h3>
+        <p><strong>{{ complaint.title }}</strong></p>
+        <p>{{ complaint.description }}</p>
+        <form method="post">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button type="submit" class="btn btn-danger">Assign</button>
+            <a href="{% url 'complaints:admin_dashboard' %}" class="btn btn-secondary">Cancel</a>
+        </form>
+    </div>
+</div>
+{% endblock %}

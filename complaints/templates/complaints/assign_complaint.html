@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% block title %}Assign Complaint{% endblock %}
+
+{% block content %}
+<div class="card shadow p-4">
+    <h3 class="text-danger mb-3">👨‍💼 Assign Complaint</h3>
+    <p><strong>{{ complaint.title }}</strong> - {{ complaint.student.username }}</p>
+    <form method="post">
+        {% csrf_token %}
+        <div class="mb-3">
+            <label for="staff_id" class="form-label">Assign to Staff</label>
+            <select name="staff_id" class="form-select" required>
+                {% for staff in staff_users %}
+                <option value="{{ staff.id }}">{{ staff.username }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <button type="submit" class="btn btn-danger">Assign</button>
+        <a href="{% url 'complaints:admin_dashboard' %}" class="btn btn-secondary">Cancel</a>
+    </form>
+</div>
+{% endblock %}

@@ -1,0 +1,53 @@
+{% extends "complaints/base.html" %}
+{% block content %}
+<div class="p-8">
+  <!-- Animated welcome -->
+  <div class="text-center mb-8">
+    <h1 class="text-4xl font-extrabold text-gray-800 animate-fadeIn">
+      🛡️ Admin Dashboard
+    </h1>
+    <p class="text-gray-500 mt-2">Welcome {{ user.username }} – full system control and oversight</p>
+  </div>
+
+  <!-- Dashboard Grid -->
+  <div class="grid md:grid-cols-3 gap-6">
+    <!-- Card: User Management -->
+    <div class="bg-white shadow-lg rounded-2xl p-6 hover:scale-105 transition-transform duration-300">
+      <h2 class="text-lg font-bold text-gray-700">👥 User Management</h2>
+      <p class="text-gray-500 mt-2">Manage students, staff, and system administrators.</p>
+      <a href="{% url 'complaints:user_management' %}" class="mt-4 inline-block bg-red-600 text-white px-4 py-2 rounded-xl hover:bg-red-700 transition">Manage</a>
+    </div>
+
+    <div class="grid md:grid-cols-2 gap-6 mt-6">
+  <!-- Complaints Overview -->
+  <div class="bg-white p-6 rounded-2xl shadow-md">
+    <h2 class="text-lg font-semibold mb-3">All Complaints</h2>
+    <a href="{% url 'manage_complaints' %}" 
+       class="bg-indigo-600 text-white px-4 py-2 rounded-lg hover:bg-indigo-700">View Complaints</a>
+  </div>
+
+  <!-- User Management -->
+  <div class="bg-white p-6 rounded-2xl shadow-md">
+    <h2 class="text-lg font-semibold mb-3">User Management</h2>
+    <a href="{% url 'manage_users' %}" 
+       class="bg-green-600 text-white px-4 py-2 rounded-lg hover:bg-green-700">Manage Users</a>
+  </div>
+</div>
+
+<div class="grid md:grid-cols-2 gap-6 mt-6">
+    <!-- Card: Complaints Oversight -->
+    <div class="bg-white shadow-lg rounded-2xl p-6 hover:scale-105 transition-transform duration-300">
+      <h2 class="text-lg font-bold text-gray-700">📂 Complaints Oversight</h2>
+      <p class="text-gray-500 mt-2">Monitor all complaints and assign them to staff.</p>
+      <a href="{% url 'complaints:all_complaints' %}" class="mt-4 inline-block bg-blue-600 text-white px-4 py-2 rounded-xl hover:bg-blue-700 transition">View All</a>
+    </div>
+
+    <!-- Card: System Reports -->
+    <div class="bg-white shadow-lg rounded-2xl p-6 hover:scale-105 transition-transform duration-300">
+      <h2 class="text-lg font-bold text-gray-700">📊 System Reports</h2>
+      <p class="text-gray-500 mt-2">View overall analytics, system health, and activity logs.</p>
+      <a href="{% url 'complaints:admin_reports' %}" class="mt-4 inline-block bg-green-600 text-white px-4 py-2 rounded-xl hover:bg-green-700 transition">Reports</a>
+    </div>
+  </div>
+</div>
+{% endblock %}

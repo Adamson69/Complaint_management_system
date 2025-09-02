@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Home - Complaint System{% endblock %}
+{% block content %}
+<section class="landing">
+  <h1 class="landing-title">🎓 Student Complaint Management</h1>
+  <p class="landing-subtitle">Submit, assign, and resolve student complaints with role-based access.</p>
+  <div class="role-grid">
+    <div class="role-card">
+      <h3>Student</h3>
+      <p>Submit complaints and track status.</p>
+      <a class="btn" href="{% url 'student_login' %}">Student Login</a>
+      <a class="link" href="{% url 'student_register' %}">Create Account</a>
+    </div>
+    <div class="role-card">
+      <h3>Staff</h3>
+      <p>Handle assigned complaints.</p>
+      <a class="btn" href="{% url 'staff_login' %}">Staff Login</a>
+      <a class="link" href="{% url 'staff_register' %}">Create Account</a>
+    </div>
+    <div class="role-card">
+      <h3>Admin</h3>
+      <p>Oversee and assign complaints.</p>
+      <a class="btn" href="{% url 'admin_login' %}">Admin Login</a>
+      <a class="link" href="{% url 'admin_register' %}">Create Account</a>
+    </div>
+  </div>
+</section>
+{% endblock %}
